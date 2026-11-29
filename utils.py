@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import streamlit as st  # noqa: E402
 
 ROOT = Path(__file__).parent
-DATA = ROOT / "data"
+DATA = ROOT / "data" if (ROOT / "data" / "tips.csv").exists() else ROOT
 IMAGES = ROOT / "images"
 
 # ---- Student details -------------------------------

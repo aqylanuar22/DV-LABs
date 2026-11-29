@@ -1,0 +1,12 @@
+streamlit>=1.50
+pandas>=2.2
+numpy>=1.26
+matplotlib>=3.8
+altair>=5.5
+plotly>=5.24
+seaborn>=0.13
+geopandas>=1.0
+folium>=0.17
+streamlit-folium>=0.22
+wordcloud>=1.9.4
+vaderSentiment>=3.3.2

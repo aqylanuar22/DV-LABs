@@ -1,0 +1,22 @@
+[theme]
+base = "light"
+primaryColor = "#8C1C3A"
+backgroundColor = "#FBF7F5"
+secondaryBackgroundColor = "#F4E9EC"
+textColor = "#2B1A20"
+linkColor = "#8C1C3A"
+blueColor = "#8C1C3A"
+borderColor = "#E6D3D8"
+font = "Arial, Helvetica, sans-serif"
+headingFont = "'Playfair Display', Georgia, serif"
+baseRadius = "10px"
+
+[theme.sidebar]
+backgroundColor = "#5A1026"
+secondaryBackgroundColor = "#6E1A33"
+textColor = "#FBEFF2"
+primaryColor = "#F2C14E"
+borderColor = "#7A2A42"
+
+[server]
+headless = true

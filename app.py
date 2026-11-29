@@ -31,22 +31,63 @@ mpl.rcParams.update({
 st.html("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap');
-h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif !important; }
-h1 { color: #8C1C3A !important; letter-spacing: -0.5px; }
-h1::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 10px;
-            border-radius: 2px; background: linear-gradient(90deg, #8C1C3A, #D9A05B); }
-h2, h3 { color: #5A1026 !important; }
-[data-testid="stSidebar"] { border-right: 3px solid #D9A05B; }
-[data-testid="stSidebarNav"] a[aria-current="page"] { background: rgba(242, 193, 78, 0.18); }
+
+/* ---------- Fonts: Arial for text, Playfair Display for titles ---------- */
+.stApp, .stApp p, .stApp li, .stApp label, .stApp td, .stApp th, .stApp input, .stApp button,
+.stApp textarea, .stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stCaptionContainer"] {
+    font-family: Arial, Helvetica, sans-serif !important; }
+.stApp h1, .stApp h2, .stApp h3 { font-family: 'Playfair Display', Georgia, serif !important; }
+
+/* ---------- Main area ---------- */
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #FBF7F5; }
+.stApp { color: #2B1A20; }
+.stApp h1 { color: #8C1C3A !important; letter-spacing: -0.5px; }
+.stApp h1::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 10px;
+                   border-radius: 2px; background: linear-gradient(90deg, #8C1C3A, #D9A05B); }
+.stApp h2, .stApp h3 { color: #5A1026 !important; }
+.stApp a { color: #8C1C3A; }
 [data-testid="stExpander"] details { background: #FFFFFF; border: 1px solid #E6D3D8; border-radius: 10px; }
-[data-testid="stExpander"] summary:hover { color: #8C1C3A; }
 [data-testid="stMetric"] { background: #FFFFFF; border: 1px solid #E6D3D8; border-left: 5px solid #8C1C3A;
                            border-radius: 10px; padding: 12px 16px; }
 [data-testid="stTabs"] button[aria-selected="true"] p { color: #8C1C3A; font-weight: 700; }
-[data-testid="stAlert"] { border-left: 5px solid #8C1C3A; }
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) {
+    background-color: #F4E9EC !important; border-left: 5px solid #8C1C3A; }
+[data-testid="stAlertContentInfo"], [data-testid="stAlertContentInfo"] p { color: #5A1026 !important; }
 hr { border-color: #E6D3D8 !important; }
-.dv-badge { color: #FBEFF2; font-size: 0.82rem; line-height: 1.45; padding: 10px 12px; border-radius: 10px;
-            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(242, 193, 78, 0.45); }
+
+/* ---------- Sidebar: burgundy with light text ---------- */
+[data-testid="stSidebar"], [data-testid="stSidebar"] > div:first-child { background-color: #5A1026 !important; }
+[data-testid="stSidebar"] { border-right: 3px solid #D9A05B; }
+[data-testid="stSidebarNav"] a span, [data-testid="stSidebarNav"] a p,
+[data-testid="stSidebarNavSeparator"], [data-testid="stNavSectionHeader"], [data-testid="stNavSectionHeader"] * ,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] li,
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+[data-testid="stSidebar"] [data-testid="stExpander"] summary p,
+[data-testid="stSidebar"] [role="radiogroup"] p,
+[data-testid="stSidebar"] [data-testid="stCheckbox"] p,
+[data-testid="stSidebarCollapseButton"] span { color: #FBEFF2 !important; }
+[data-testid="stSidebarNav"] a:hover { background: rgba(255, 255, 255, 0.10) !important; }
+[data-testid="stSidebarNav"] a[aria-current="page"] { background: rgba(242, 193, 78, 0.22) !important; }
+[data-testid="stSidebarNav"] a[aria-current="page"] span { color: #FFFFFF !important; font-weight: 700; }
+[data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 { color: #F2C14E !important; }
+[data-testid="stSidebar"] h1::after { background: #F2C14E; }
+[data-testid="stSidebar"] hr { border-color: rgba(255, 255, 255, 0.25) !important; }
+[data-testid="stSidebar"] [data-testid="stExpander"] details { background: rgba(255, 255, 255, 0.06);
+                                                               border-color: rgba(255, 255, 255, 0.25); }
+[data-testid="stSidebar"] [data-testid="stExpander"] summary { background: transparent !important; }
+[data-testid="stSidebar"] [data-testid="stExpander"] summary svg { fill: #FBEFF2; color: #FBEFF2; }
+/* inputs keep a light box with dark text so they stay readable */
+[data-testid="stSidebar"] [data-baseweb="select"] > div, [data-testid="stSidebar"] input {
+    background-color: #FFFFFF !important; color: #2B1A20 !important; }
+[data-testid="stSidebar"] [data-baseweb="select"] * { color: #2B1A20; }
+[data-testid="stSidebar"] [data-baseweb="tag"] { background-color: #8C1C3A !important; }
+[data-testid="stSidebar"] [data-baseweb="tag"] * { color: #FFFFFF !important; }
+
+/* ---------- Name card ---------- */
+.dv-badge { font-family: Arial, Helvetica, sans-serif; color: #FBEFF2; font-size: 0.82rem; line-height: 1.5;
+            padding: 10px 12px; border-radius: 10px; background: #6E1A33; border: 1px solid #D9A05B; }
 .dv-badge b { color: #F2C14E; }
 </style>
 """)
